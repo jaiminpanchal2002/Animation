@@ -1,0 +1,124 @@
+@import "@fontsource/baloo-2/400.css";
+@import "@fontsource/baloo-2/500.css";
+@import "@fontsource/baloo-2/600.css";
+@import "@fontsource/baloo-2/700.css";
+@import "@fontsource/baloo-2/800.css";
+@import "@fontsource/kalam/400.css";
+@import "@fontsource/kalam/700.css";
+@import "@fontsource/parisienne/400.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Baloo 2", ui-rounded, system-ui, sans-serif;
+  --font-hand: "Kalam", "Baloo 2", cursive;
+  --font-script: "Parisienne", "Kalam", cursive;
+
+  --color-ink: #3a1d3f;
+  --color-plum: #5b2a5e;
+  --color-blush: #f6b8c8;
+  --color-rose: #e8679a;
+  --color-rose-deep: #c9437a;
+  --color-lavender: #c7b4ea;
+  --color-peach: #ffcfae;
+  --color-cream: #fff5ec;
+  --color-gold: #e0b252;
+  --color-gold-deep: #a8761f;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #3a1d3f;
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+::selection {
+  background: #f6b8c8;
+  color: #3a1d3f;
+}
+
+:focus-visible {
+  outline: 3px solid #ffe2a3;
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+/* Jharokha arch portrait frame */
+.arch {
+  border-radius: 999px 999px 1.4rem 1.4rem;
+}
+
+.gold-ring {
+  background: linear-gradient(150deg, #fff1c4 0%, #e0b252 28%, #a8761f 55%, #f3d488 78%, #b9862c 100%);
+}
+
+.glow-btn {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, #f58bb2 0%, #e8679a 55%, #c9437a 100%);
+  color: #fff;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.35) inset,
+    0 10px 30px -8px rgb(232 103 154 / 0.75),
+    0 0 40px -6px rgb(255 190 215 / 0.6);
+}
+.glow-btn::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(255 170 205 / 0.55), transparent);
+  animation: halo 2.4s ease-in-out infinite;
+}
+@keyframes halo {
+  50% {
+    transform: scale(1.12);
+    opacity: 0.55;
+  }
+}
+
+.soft-btn {
+  background: rgb(255 245 236 / 0.14);
+  color: #fff5ec;
+  box-shadow: 0 0 0 1.5px rgb(255 245 236 / 0.45) inset;
+  backdrop-filter: blur(6px);
+}
+
+.paper {
+  background:
+    radial-gradient(120% 80% at 20% 0%, #fffaf3 0%, transparent 60%),
+    radial-gradient(90% 70% at 100% 100%, #fde8e0 0%, transparent 60%),
+    #fff6ec;
+  color: #4a2340;
+}
+
+.text-glow {
+  text-shadow: 0 2px 24px rgb(255 170 205 / 0.55);
+}
+
+.scene-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.scene-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-btn::after {
+    animation: none;
+  }
+}
